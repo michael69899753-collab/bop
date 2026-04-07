@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!--
+MIT License
+
+Original work Copyright (c) 2018 Eric Huber
+Modified work Copyright (c) 2024 Bop Cat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bop Cat</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./meta/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./meta/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./meta/favicon-16x16.png">
+  <link rel="manifest" href="./meta/site.webmanifest">
+  <link rel="mask-icon" href="./meta/safari-pinned-tab.svg" color="#581845">
+  <link rel="shortcut icon" href="./meta/favicon.ico">
+  <meta name="msapplication-TileColor" content="#ffc40d">
+  <meta name="msapplication-config" content="./meta/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Home of the Bop Cat community!">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://bongo.cat">
+  <meta name="twitter:title" content="Bongo Cat">
+  <meta name="twitter:description" content="Home of the Bop Cat community">
+  <meta name="twitter:image" content="https://bongo.cat/meta/thumbnail.png">
+  <meta name="twitter:image:alt" content="A cat hitting bongos">
+  <meta name="twitter:creator" content="Externalizable">
+  <meta property="og:title" content="Bop Cat">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bongo.cat/meta/thumbnail.png">
+  <meta property="og:url" content="https://bongo.cat">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+  
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js/dist/gif.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
+
+
+<script>
+      console.log("gif.js loaded");
+  </script>
+
+  <link rel="stylesheet" href="https://unpkg.com/balloon-css/balloon.min.css">
+  <link href="./style/style.css" rel="stylesheet">
+
+   <style>
+        @font-face {
+            font-family: 'Super Bubble';
+            src: url('fonts/Super Bubble.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+
+    </style>
+  <script src="./js/sm2/js/soundmanager2-nodebug-jsmin.js"></script>
+  <script src="./js/lowLag.js"></script>
+  <script src="./js/core.js"></script>
+  <script>
+    function copyCa(el) {
+      var addr = el.querySelector('.ca-address').textContent;
+      navigator.clipboard.writeText(addr).then(function() {
+        el.classList.add('copied');
+        setTimeout(function() { el.classList.remove('copied'); }, 1500);
+      });
+    }
+  </script>
+
+</head>
+
+<body>
+
+  <header>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    <div id="logo">
+      <img src="images\logoBongo.png" alt="Bop Cat" id="bongo-cat-logo">
+      <div id="ca-field" onclick="copyCa(this)" title="Click to copy">
+        <span class="ca-label">CA</span>
+        <span class="ca-address">EMntMFs8pBAHRX1iCUBgTDeBkr2ZLBzoWWp3a6tepump</span>
+        <span class="ca-copied">Copied!</span>
+      </div>
+    </div>
+    <div id="keys">
+      <div>
+        <span i18n="Bongos">Bops</span>
+        <span class="key">A</span>
+        <span class="key">D</span>
+      </div>
+      <div>
+        <span i18n="Cymbal">Cymbal</span>
+        <span class="key">C</span>
+      </div>
+      <div>
+        <span i18n="Cowbell">Cowbell</span>
+        <span class="key">F</span>
+      </div>
+      <div>
+        <span i18n="Tambourine">Tambourine</span>
+        <span class="key">B</span>
+      </div>
+      <div>
+        <span i18n="Meow">Meow</span>
+        <span i18n="SPACE" class="key key-wide">SPACE</span>
+      </div>
+      <div>
+        <span i18n="Piano">Piano</span>
+        <span class="key">1</span> ...
+        <span class="key">9</span>
+        <span class="key">0</span>
+      </div>
+      <div>
+        <span i18n="Marimba">Marimba</span>
+        <span class="key">Q</span>
+        <span class="key">W</span> ...
+        <span class="key">P</span>
+      </div>
+    </div>
+  </header>
+  <div id="container">
+    <hr />
+    <div class="cat">
+      <div id="head"></div>
+      <div id="mouth"></div>
+      <div id="paw-left"></div>
+      <div id="paw-right"></div>
+    </div>
+    <div class="instruments">
+      <div id="bongo"></div>
+      <div id="keyboard"></div>
+      <div id="cymbal"></div>
+      <div id="marimba"></div>
+      <div id="tambourine"></div>
+      <div id="cowbell"></div>
+    </div>
+  </div>
+  <div id="touch">
+    <div id="layers">
+      <select id="select-instrument">
+        <option value="layer-bongo" i18n="Bongos" selected>Bops</option>
+        <option value="layer-keyboard" i18n="Keyboard">Keyboard</option>
+        <option value="layer-meow" i18n="Meow">Meow</option>
+        <option value="layer-cymbal" i18n="Cymbal">Cymbal</option>
+        <option value="layer-marimba" i18n="Marimba">Marimba</option>
+        <option value="layer-tambourine" i18n="Tambourine">Tambourine</option>
+        <option value="layer-cowbell" i18n="Cowbell">Cowbell</option>
+      </select>
+    </div>
+
+    <div id="taps">
+      <div class="tap" id="tap-left"><span i18n="LEFT">LEFT</span></div>
+      <div class="tap" id="tap-right"><span i18n="RIGHT">RIGHT</span></div>
+      <div class="tap" id="tap-space"><span i18n="MEOW">MEOW</span></div>
+      <div id="tap-keys">
+        <div>
+          <div class="tap" id="tap-1"><span>1</span></div>
+          <div class="tap" id="tap-2"><span>2</span></div>
+          <div class="tap" id="tap-3"><span>3</span></div>
+          <div class="tap" id="tap-4"><span>4</span></div>
+          <div class="tap" id="tap-5"><span>5</span></div>
+        </div>
+        <div>
+          <div class="tap" id="tap-6"><span>6</span></div>
+          <div class="tap" id="tap-7"><span>7</span></div>
+          <div class="tap" id="tap-8"><span>8</span></div>
+          <div class="tap" id="tap-9"><span>9</span></div>
+          <div class="tap" id="tap-0"><span>0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a href="https://pump.fun/coin/EMntMFs8pBAHRX1iCUBgTDeBkr2ZLBzoWWp3a6tepump" target="_blank" rel="noopener noreferrer" class="footer-button">
+      <span>Pump.fun</span>
+    </a>
+    <a href="https://x.com/bop_meme" target="_blank" rel="noopener noreferrer" class="footer-button footer-button-bold">
+      <span>X</span>
+    </a>
+    <a href="https://t.me/bop_meme" target="_blank" rel="noopener noreferrer" class="footer-button footer-button-bold">
+      <span>TELEGRAM</span>
+    </a>
+    <a class="footer-button" id="tokenomics-btn">
+      <span>TOKENOMICS</span>
+    </a>
+    <a class="footer-button" id="disclaimer-btn">
+      <span>DISCLAIMER</span>
+    </a>
+    <a class="footer-button" id="meme-maker-btn">
+      <span>MEME MAKER</span>
+  </a>
+ 
+    
+  </footer>
+  <div id="tokenomics-modal" class="modal">
+    <div class="modal-content">
+      <button class="close">&times;</button>
+      <div class="modal-flex-container">
+        <div class="modal-text" >
+          <p>
+            <a class="bubble">100%</a>
+            <strong>COMMUNITY OWNED</strong=>
+          </p>
+          <p>
+            <a class="bubble">CONTRACT:</a>
+            <strong>RENOUNCED</strong>
+          </p>
+          <p>
+            <a class="bubble">BUY/SELL TAX:</a>
+            <strong>0/0</strong>
+          </p>
+            <p class="bubble ">COPY CONTRACT ADDRESS:</p>
+            <p id='copyable-paragraph'>EMntMFs8pBAHRX1iCUBgTDeBkr2ZLBzoWWp3a6tepump</p>
+        </div>
+        
+        <div class="modal-gif-computer">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="disclaimer-modal" class="modal">
+    <div class="modal-content">
+      <button class="close">&times;</button>
+      <div class="modal-flex-container">
+        <div class="modal-text">
+          <p>Bop Cat and $BOP are intended solely for entertainment and utility purposes within the community. They hold no intrinsic value and should not be considered an investment and there should be no expectation of financial return.</p>
+          <p>If you ever choose to buy BOP tokens you are agreeing you have seen this disclaimer.</p>
+        </div>
+        <div class="modal-gif">
+          <img src="./images/bongo-gif.gif" alt="BOP Cat GIF">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="meme-maker-modal" class="modal">
+    <div class="meme-modal-content modal-content">
+        <button class="close">&times;</button>
+        <div class="editor-section">
+            <div class="container" id="imageContainer">
+                <div class="upload-area" id="uploadArea">
+                    <p>Click or drag image to upload</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none" />
+                </div>
+                <img class="uploaded-image" id="uploadedImage" />
+            </div>
+        </div>
+        <p class="status-message" id="statusMessage"></p>
+
+        <div class="instrument-section">
+          <div class="download-options">
+            <button id="downloadBtn" class="download-button" disabled>DOWNLOAD GIF</button>
+            <label class="bouncy-checkbox-container">
+                <input type="checkbox" id="makeItBouncy" class="bouncy-checkbox" unchecked>
+                DOWNLOAD AS .PNG (FOR PFP)
+            </label>
+            
+        </div>
+
+            <!-- Desktop Layout -->
+            <div class="button-columns">
+                <div class="button-column">
+                    <div class="instrument-button" data-instrument="cat">
+                        <img src="./memeImages/cat.gif" alt="Cat" />
+                        <span class="instrument-text">BOP CAT</span>
+                    </div>
+                    <div class="instrument-button" data-instrument="bongo-cat-slam">
+                      <img src="./memeImages/bongo-cat-slam.gif" alt="Slam" />
+                      <span class="instrument-text">BOP CAT SLAM</span>
+                    </div>
+                    <div class="instrument-button" data-instrument="uwu">
+                      <img src="./memeImages/uwu.gif" alt="Uwu" />
+                      <span class="instrument-text">UWU BOP CAT</span>
+                    </div>
+                    <div class="instrument-button" data-instrument="hammers">
+                      <img src="./memeImages/hammers.gif" alt="Hammers" />
+                      <span class="instrument-text">HAMMER BOP CAT</span>
+                    </div>
+
+                   
+                </div>
+                <div class="button-column">
+                  <div class="instrument-button" data-instrument="bongo-cat">
+                    <img src="./memeImages/bongo-cat.gif" alt="Bongo Cat" />
+                    <span class="instrument-text">JAMMING BOP CAT</span>
+                </div>
+                <div class="instrument-button" data-instrument="left-cat">
+                  <img src="./memeImages/left-cat.gif" alt="Left Cat" />
+                  <span class="instrument-text">LEFT BOP CAT</span>
+              </div>
+                  <div class="instrument-button" data-instrument="fat-cat">
+                    <img src="./memeImages/fat-cat.gif" alt="fat-cat" />
+                    <span class="instrument-text">CHUBBY BOP CAT</span>
+                  </div>
+                  <div class="instrument-button" data-instrument="bongos">
+                      <img src="./memeImages/bongo.png" alt="Bongos" />
+                      <span class="instrument-text">BOPS</span>
+                  </div>
+                </div>
+            </div>
+
+            <!-- Mobile/Touch Layout -->
+            <div class="instrument-grid">
+              <div class="instrument-button" data-instrument="cat">
+                <img src="./memeImages/cat.gif" alt="Cat" />
+                <span class="instrument-text">BOP CAT</span>
+            </div>
+            <div class="instrument-button" data-instrument="bongo-cat-slam">
+              <img src="./memeImages/bongo-cat-slam.gif" alt="Slam" />
+              <span class="instrument-text">BOP CAT SLAM</span>
+            </div>
+            <div class="instrument-button" data-instrument="uwu">
+              <img src="./memeImages/uwu.gif" alt="Uwu" />
+              <span class="instrument-text">UWU BOP CAT</span>
+            </div>
+            <div class="instrument-button" data-instrument="hammers">
+              <img src="./memeImages/hammers.gif" alt="Hammers" />
+              <span class="instrument-text">HAMMER BOP CAT</span>
+            </div>
+          <div class="instrument-button" data-instrument="bongo-cat">
+            <img src="./memeImages/bongo-cat.gif" alt="Bongo Cat" />
+            <span class="instrument-text">JAMMING BOP CAT</span>
+        </div>
+        <div class="instrument-button" data-instrument="left-cat">
+          <img src="./memeImages/left-cat.gif" alt="Left Cat" />
+          <span class="instrument-text">LEFT BOP CAT</span>
+      </div>
+          <div class="instrument-button" data-instrument="fat-cat">
+            <img src="./memeImages/fat-cat.gif" alt="fat-cat" />
+            <span class="instrument-text">CHUBBY BOP CAT</span>
+          </div>
+          <div class="instrument-button" data-instrument="bongos">
+              <img src="./memeImages/bongo.png" alt="Bongos" />
+              <span class="instrument-text">BOPS</span>
+          </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
